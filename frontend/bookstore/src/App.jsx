@@ -33,7 +33,7 @@ function App() {
     <>
     <div style={{ backgroundColor: "#f0f4f8", fontFamily: "'Segoe UI', sans-serif" }}>
     <AuthProvider>
-    <BrowserRouter>
+    <BrowserRouter basename="/static">
       <Header/>
 
       <Routes>

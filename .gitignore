@@ -176,3 +176,23 @@ cython_debug/
 .data.json
 frontend/bookstore/node_modules/
 frontend/bookstore/dist/
+frontend/node_modules/
+static/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local database
+db.sqlite3
+
+# Frontend generated files
+frontend/bookstore/node_modules/
+frontend/bookstore/dist/
+frontend/node_modules/
+
+# Generated static files
+static/
+
+data.json
