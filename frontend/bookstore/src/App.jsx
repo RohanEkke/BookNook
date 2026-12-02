@@ -33,7 +33,7 @@ function App() {
     <>
     <div style={{ backgroundColor: "#f0f4f8", fontFamily: "'Segoe UI', sans-serif" }}>
     <AuthProvider>
-    <BrowserRouter basename="/static">
+    <BrowserRouter basename={import.meta.env.DEV ? "/static" : "/"}>
       <Header/>
 
       <Routes>
