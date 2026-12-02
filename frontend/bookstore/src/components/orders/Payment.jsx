@@ -2,7 +2,7 @@ import React from 'react'
 
 const Payment = () => {
   return (
-    <div>Payment</div>
+    <div>This feature is not available yey</div>
   )
 }
 

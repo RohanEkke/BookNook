@@ -10,13 +10,13 @@ const BookDetail = () => {
   const navigate = useNavigate();
 
 
-  console.log("book id =======>", id)
+  // console.log("book id =======>", id)
 
   const getBook = async () => {
     try{
 
       const response = await axiosInstance.get(`/book/${id}/`);
-      console.log("specific book ==========>", response.data)
+      // console.log("specific book ==========>", response.data)
       setBook(response.data)
 
     }catch(error){
@@ -124,9 +124,15 @@ const BookDetail = () => {
               ₹{book.price}
             </h2>
 
-            <small className="text-success fw-semibold">
-              ✓ In stock
-            </small>
+           {book.stock > 0 ? (
+              <small className="text-success fw-semibold">
+                ✓ In Stock ({book.stock} available)
+              </small>
+            ) : (
+              <small className="text-danger fw-semibold">
+                ✕ Out of Stock
+              </small>
+            )}
             <div className="border-top mt-4 pt-4">
               <h5 className="fw-bold">About this book</h5>
 
@@ -134,15 +140,26 @@ const BookDetail = () => {
                 {book.description}
               </p>
             </div>
+          
           <div className="d-flex gap-3 mt-4">
 
             <button
               className="btn btn-lg text-white px-4"
-              style={{backgroundColor: addedToCart ? "#6c757d" : "#A3572A"}}
+              style={{
+                backgroundColor:
+                  book.stock <= 0 ? "#6c757d" :
+                  addedToCart ? "#6c757d" : "#A3572A"
+              }}
               onClick={addToCart}
-              disabled={addingToCart}
+              disabled={book.stock <= 0 || addingToCart}
             >
-              {addingToCart ? "Adding..." : "Add to Cart"}
+              {book.stock <= 0
+                ? "Out of Stock"
+                : addingToCart
+                  ? "Adding..."
+                  : addedToCart
+                    ? "Added to Cart"
+                    : "Add to Cart"}
             </button>
 
             <button
@@ -152,8 +169,9 @@ const BookDetail = () => {
                 color: "#A3572A"
               }}
               onClick={buyNow}
+              disabled={book.stock <= 0}
             >
-              Buy Now
+              {book.stock <= 0 ? "Unavailable" : "Buy Now"}
             </button>
 
           </div>

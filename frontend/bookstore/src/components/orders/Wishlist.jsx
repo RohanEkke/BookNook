@@ -2,7 +2,7 @@ import React from 'react'
 
 const Wishlist = () => {
   return (
-    <div>Wishlist</div>
+    <div>This feature is not available yey</div>
   )
 }
 
