@@ -10,13 +10,13 @@ const BookDetail = () => {
   const navigate = useNavigate();
 
 
-  // console.log("book id =======>", id)
+  console.log("book id =======>", id)
 
   const getBook = async () => {
     try{
 
       const response = await axiosInstance.get(`/book/${id}/`);
-      // console.log("specific book ==========>", response.data)
+      console.log("specific book ==========>", response.data)
       setBook(response.data)
 
     }catch(error){

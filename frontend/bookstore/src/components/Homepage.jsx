@@ -35,7 +35,7 @@ const Homepage = () => {
 
       const response = await axiosInstance.get("/books/");
 
-      // console.log("book data======>", response.data);
+      console.log("book data======>", response.data);
 
       setBook(response.data);
 
