@@ -23,7 +23,7 @@ const Register = () => {
         }
 
         try{
-            const response = await axios.post(`${import.meta.env.VITE_BACKEND_BASE_URL}/api/register`, userData)
+            const response = await axios.post(`${import.meta.env.VITE_BACKEND_BASE_URL}/register`, userData)
             // console.log("data=======>", response.data)
             // console.log("registration successful!")
             setErrors({})

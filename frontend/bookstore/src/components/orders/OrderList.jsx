@@ -26,7 +26,7 @@ const OrderList = () => {
 
             const response = await axiosInstance.get("/orders/");
 
-            console.log("Orders ======>", response.data);
+            // console.log("Orders ======>", response.data);
 
             setOrders(response.data);
 

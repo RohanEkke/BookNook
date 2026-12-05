@@ -34,7 +34,7 @@ const Books = () => {
 
       const response = await axiosInstance.get("/books/");
 
-      console.log("Books ======>", response.data);
+      // console.log("Books ======>", response.data);
 
       setBooks(response.data);
       setFilteredBooks(response.data);

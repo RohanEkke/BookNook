@@ -14,7 +14,7 @@ const Chekout = () => {
 
     const buyNow = location.state;
 
-    console.log("Checkout state:", buyNow);
+    // console.log("Checkout state:", buyNow);
 
     const [addresses, setAddresses] = useState([]);
     const [getBook, setGetBook] = useState(null)
@@ -23,7 +23,7 @@ const Chekout = () => {
     const getAddresses = async () => {
         try {
             const response = await axiosInstance.get("/addresses/");
-            console.log("Checkout addresses:", response.data);
+            // console.log("Checkout addresses:", response.data);
             setAddresses(response.data);
             const defaultAddress = response.data.find(
                 address => address.is_default
@@ -48,7 +48,7 @@ const Chekout = () => {
             const getBookDetails = async () => {
                 try{
                     const response = await axiosInstance.get(`/book/${buyNow.bookId}/`)
-                    console.log("Get book details======>", response.data)
+                    // console.log("Get book details======>", response.data)
                     setGetBook(response.data)
                 }catch (error) {
                     console.log(error.response?.data);
@@ -64,7 +64,7 @@ const Chekout = () => {
                 try{
                     const response = await axiosInstance.get("/cart/");
 
-                    console.log("Cart data ======>", response.data);
+                    // console.log("Cart data ======>", response.data);
 
                     setCart(response.data);
                 } catch (error) {
@@ -102,14 +102,14 @@ const Chekout = () => {
             checkout_type: "cart"
         }
 
-        console.log("order Data ====>", orderData)
-        console.log("payment method======>", paymentMethod)
+        // console.log("order Data ====>", orderData)
+        // console.log("payment method======>", paymentMethod)
 
         try {
 
             const response = await axiosInstance.post("/orders/", orderData)
 
-            console.log("order created=======>", response.data)
+            // console.log("order created=======>", response.data)
 
             navigate("/order-success")
 
